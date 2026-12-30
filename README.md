@@ -1,3 +1,5 @@
+NOTE: Since Namesilo is actively maintaining their module now, we no longer have a use for this fork. It will be archived and no longer maintained or used by us. Please use the upstream Namesilo module.
+
 # Want More Features?
 Check out our advanced drop-in replacement module here: https://marketplace.whmcs.com/product/4229-namesilo-registrar-advanced
 
