@@ -1075,7 +1075,7 @@ function namesilo_RenewDomain($params)
     //$coupon = urlencode($params["Coupon"]);
     $tld = urlencode($params["tld"]);
     $sld = urlencode($params["sld"]);
-    $regperiod = $params["regperiod"];
+    $regperiod = urlencode($params["regperiod"]);
     # Transaction Call
     $values = namesilo_transactionCall("Standard", $apiServerUrl . "/api/renewDomain?version=1&type=xml&key=$apiKey&domain=$sld.$tld&years=$regperiod&payment_id=$paymentid", $params);
     # Return Results
