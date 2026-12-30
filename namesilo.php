@@ -925,7 +925,7 @@ function namesilo__registerCaDomain($vars, $params) {
         return ['error' => 'CIRA agreement not accepted.'];
     }
     
-    $params['additionalfields']['WHOIS Opt-out'] == 'on' || $private == "1" ? $caWhoisPrivacy = 'on' : $caWhoisPrivacy = '';
+    $params['additionalfields']['WHOIS Opt-out'] == 'on' || $vars['private'] == "1" ? $caWhoisPrivacy = 'on' : $caWhoisPrivacy = '';
         
     $tldParams = namesilo__convertCaParams($params['additionalfields']['Legal Type'], $caWhoisPrivacy);
     
