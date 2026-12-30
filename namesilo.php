@@ -736,7 +736,7 @@ function namesilo_SaveDNS($params)
 
     foreach ($params["dnsrecords"] as $key => $values) {
         $hostname = urlencode(trim($values["hostname"]));
-        $type = $values["type"];
+        $type = urlencode(trim($values["type"]));
         $address = urlencode(trim($values["address"]));
         $priority = urlencode(trim($values["priority"]));
 
@@ -805,12 +805,12 @@ function namesilo_RegisterDomain($params)
     //$coupon = urlencode($params["Coupon"]);
     $tld = urlencode($params["tld"]);
     $sld = urlencode($params["sld"]);
-    $regperiod = $params["regperiod"];
-    $nameserver1 = $params["ns1"];
-    $nameserver2 = $params["ns2"];
-    $nameserver3 = $params["ns3"];
-    $nameserver4 = $params["ns4"];
-    $nameserver5 = $params["ns5"];
+    $regperiod = urlencode($params["regperiod"]);
+    $nameserver1 = urlencode($params["ns1"]);
+    $nameserver2 = urlencode($params["ns2"]);
+    $nameserver3 = urlencode($params["ns3"]);
+    $nameserver4 = urlencode($params["ns4"]);
+    $nameserver5 = urlencode($params["ns5"]);
     # Registrant Details
     $RegistrantFirstName = urlencode($params["firstname"]);
     $RegistrantLastName = urlencode($params["lastname"]);
@@ -925,7 +925,7 @@ function namesilo__registerCaDomain($vars, $params) {
         return ['error' => 'CIRA agreement not accepted.'];
     }
     
-    $params['additionalfields']['WHOIS Opt-out'] == 'on' || $private == "1" ? $caWhoisPrivacy = 'on' : $caWhoisPrivacy = '';
+    $params['additionalfields']['WHOIS Opt-out'] == 'on' || $vars['private'] == "1" ? $caWhoisPrivacy = 'on' : $caWhoisPrivacy = '';
         
     $tldParams = namesilo__convertCaParams($params['additionalfields']['Legal Type'], $caWhoisPrivacy);
     
@@ -1075,7 +1075,7 @@ function namesilo_RenewDomain($params)
     //$coupon = urlencode($params["Coupon"]);
     $tld = urlencode($params["tld"]);
     $sld = urlencode($params["sld"]);
-    $regperiod = $params["regperiod"];
+    $regperiod = urlencode($params["regperiod"]);
     # Transaction Call
     $values = namesilo_transactionCall("Standard", $apiServerUrl . "/api/renewDomain?version=1&type=xml&key=$apiKey&domain=$sld.$tld&years=$regperiod&payment_id=$paymentid", $params);
     # Return Results
@@ -1454,13 +1454,13 @@ function namesilo_SaveEmailForwarding($params)
             $prefix = trim($emails['prefix']);
             $forward = trim($emails['forwardto']);
             $submitted_emails[] = $prefix;
-            $values = namesilo_transactionCall("Standard", $apiServerUrl . "/api/configureEmailForward?version=1&type=xml&key=$apiKey&domain=$sld.$tld&email=$prefix&forward1=$forward", $params);
+            $values = namesilo_transactionCall("Standard", $apiServerUrl . "/api/configureEmailForward?version=1&type=xml&key=$apiKey&domain=$sld.$tld&email=" . urlencode($prefix) . "&forward1=" . urlencode($forward), $params);
         }
     }
     # Delete any emails no longer present
     $deleted_emails = array_diff($current_emails, $submitted_emails);
     foreach ($deleted_emails as $deleted_email) {
-        namesilo_transactionCall("Standard", $apiServerUrl . "/api/deleteEmailForward?version=1&type=xml&key=$apiKey&domain=$sld.$tld&email=$deleted_email", $params);
+        namesilo_transactionCall("Standard", $apiServerUrl . "/api/deleteEmailForward?version=1&type=xml&key=$apiKey&domain=$sld.$tld&email=" . urlencode($deleted_email), $params);
     }
     # Return Results
     return $values;
